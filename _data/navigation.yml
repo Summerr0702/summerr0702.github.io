@@ -5,7 +5,11 @@ main:
   url: /journal/
 - title: "Travel"
   url: /travel/
-- title: "Film"
-  url: /film/
+- title: "Photography"
+  url: /photography/
+- title: "Cinema"
+  url: /cinema/
+- title: "Bookshelf"
+  url: /bookshelf/
 - title: "About"
   url: /about/

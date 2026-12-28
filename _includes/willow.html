@@ -1,0 +1,78 @@
+<div class="willow">
+<nav aria-label="{{ page.title }}">
+{% for tab in page.tabs %}
+<a href="{{ tab[1] | relative_url }}"{% if tab[0] == page.section %} aria-current="page"{% endif %}>{{ tab[0] }}</a>
+{% endfor %}
+</nav>
+{% if page.section == "Film" %}
+<div class="willow-grid">
+{% for roll in site.film %}
+<a href="{{ roll.url | relative_url }}"><img src="{{ roll.image | relative_url }}" alt="">{{ roll.region | escape }}</a>
+{% endfor %}
+</div>
+{% elsif page.title == "Photography" %}
+{% assign photos = site.data.photographs | where: "medium", page.section %}
+{% if photos.size > 0 %}
+<div class="willow-stream">
+{% for photo in photos %}
+<a href="{{ photo.image | relative_url | escape }}" aria-label="{{ photo.alt | default: photo.title | default: page.section | escape }} · {{ forloop.index }}"><img loading="lazy" src="{{ photo.image | relative_url | escape }}" alt="{{ photo.alt | escape }}">{{ photo.title | escape }}{% if photo.camera %}<small>{{ photo.camera | escape }}</small>{% endif %}</a>
+{% endfor %}
+</div>
+<dialog class="willow-view" aria-label="Photo viewer">
+<img alt="">
+<div><button type="button" aria-label="Previous">‹</button><output aria-live="polite"></output><button type="button" aria-label="Next">›</button><button type="button" aria-label="Close" autofocus>×</button></div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.currentScript.previousElementSibling;
+  if (!viewer.showModal) return;
+  const photos = Array.from(viewer.previousElementSibling.querySelectorAll('a'));
+  const picture = viewer.querySelector('img');
+  const [prev, next, close] = viewer.querySelectorAll('button');
+  let index = 0, start;
+  function display(n) {
+    index = (n + photos.length) % photos.length;
+    picture.src = photos[index].href;
+    picture.alt = photos[index].querySelector('img').alt;
+    viewer.querySelector('output').textContent = (index + 1) + ' / ' + photos.length;
+  }
+  photos.forEach((link, i) => link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    display(i);
+    viewer.showModal();
+  });
+  prev.onclick = () => display(index - 1);
+  next.onclick = () => display(index + 1);
+  close.onclick = () => viewer.close();
+  viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+  viewer.onkeydown = e => {
+    if (e.key === 'ArrowLeft') prev.click();
+    if (e.key === 'ArrowRight') next.click();
+  };
+  picture.ontouchstart = e => { start = e.touches.length === 1 ? e.touches[0] : null; };
+  picture.ontouchend = e => {
+    if (!start) return;
+    const end = e.changedTouches[0], dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(45,Math.abs(end.clientY - start.clientY))) display(index - Math.sign(dx));
+    start = null;
+  };
+  window.addEventListener('hashchange', () => viewer.close());
+})();
+</script>
+{% else %}
+<small>No photographs yet.</small>
+{% endif %}
+{% else %}
+{% assign entries = site.tags[page.topic] %}
+{% for entry in entries %}
+<article>
+<time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%b %d, %Y" }}</time>
+<a lang="zh" href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+{% if entry.excerpt %}<p lang="zh">{{ entry.excerpt | strip_html | truncate: 110 | escape }}</p>{% endif %}
+</article>
+{% else %}
+<small>No entries yet.</small>
+{% endfor %}
+{% endif %}
+</div>
