@@ -1,0 +1,55 @@
+<style>
+#site-nav .willow-links {display:flex;align-items:center;margin-left:auto}
+#site-nav .willow-links a {margin:0 .85em;font-size:max(14px,.85em)}
+#site-nav a[aria-current] {color:#0b4d3c}
+#site-nav .site-title {margin-right:auto;min-width:0;white-space:normal}
+#site-nav .search__toggle,#site-nav summary {display:grid;place-items:center;cursor:pointer;margin:0;padding:0;width:42px;height:44px;flex:none;color:inherit;font-size:17px}
+#site-nav summary {list-style:none}
+#site-nav summary::-webkit-details-marker {display:none}
+#site-nav summary::before {content:"";width:18px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
+#site-nav summary:hover,#site-nav details[open] summary,#site-nav .search__toggle:hover {color:#0b4d3c}
+#site-nav details {position:relative;flex:none}
+#site-nav .willow-popup {position:absolute;right:0;top:calc(100% + 5px);z-index:30;background:white;padding:.35rem 0;border:1px solid #e3e8e6;border-radius:6px;box-shadow:0 5px 18px #18382b16;min-width:8rem;max-height:70vh;overflow:auto}
+#site-nav .willow-popup a {display:block;margin:0;padding:.55em 1em;font-size:max(16px,.85em)}
+#site-nav .willow-popup a:hover {background:#f1f6f3}
+#site-nav .willow-popup .compact-link {display:none}
+@media(max-width:960px){
+ #site-nav .willow-links {display:none}
+ #site-nav .willow-popup .compact-link {display:block}
+}
+</style>
+{% capture sections %}
+{% for item in site.data.navigation.main %}
+{% unless item.url == '/' or item.url == '/about/' %}
+<a class="compact-link" href="{{ item.url | relative_url }}"{% if page.url contains item.url or item.url == '/photography/' and page.url contains '/film/' %} aria-current="true"{% endif %}>{{ item.title | escape }}</a>
+{% endunless %}
+{% endfor %}
+{% endcapture %}
+<div class="masthead">
+ <div class="masthead__inner-wrap">
+  <nav class="masthead__menu" id="site-nav" aria-label="Primary navigation">
+   <div class="greedy-nav">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.masthead_title | default: site.title | escape_once }}</a>
+    <div class="willow-links">{{ sections }}</div>
+    {% if site.search %}<button class="search__toggle" type="button" aria-label="Toggle search"><i class="fas fa-search" aria-hidden="true"></i></button>{% endif %}
+    <details>
+     <summary aria-label="More navigation"></summary>
+     <div class="willow-popup">
+      {{ sections }}
+      <a href="{{ '/about/' | relative_url }}">About</a>
+     </div>
+    </details>
+   </div>
+  </nav>
+ </div>
+</div>
+<script>
+(() => {
+ const menu = document.querySelector('#site-nav details');
+ document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+ document.addEventListener('focusin', e => { if (!menu.contains(e.target)) menu.open = false; });
+ menu.addEventListener('keydown', e => {
+   if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
+ });
+})();
+</script>
