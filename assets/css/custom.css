@@ -41,7 +41,7 @@
 .willow nav a[aria-current],.willow nav a:hover {border-color:#0b4d3c}
 .willow-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3em 1em}
 .willow-grid img {display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;margin:0 0 .5em}
-.willow-grid a {font-size:.85em}
+.willow-grid a {font-size:.85em;font-weight:600}
 .willow-grid a:hover img {opacity:.88}
 .willow time,.willow small {display:block;font: .73em/1.6 Lora,serif;color:#576d64;margin-bottom:.5em}
 .willow article {border-bottom:1px solid #dce5df;padding:0 0 1.3em;margin-bottom:1.3em}
