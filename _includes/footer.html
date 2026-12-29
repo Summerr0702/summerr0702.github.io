@@ -1,0 +1,13 @@
+<div class="willow-end">
+<span>© {{ site.author.name | escape }}</span>
+<nav aria-label="Archive links">
+<a href="{{ '/posts/' | relative_url }}">All writings</a>
+<a href="{{ '/notebook/' | relative_url }}">Notebook</a>
+<a href="{{ '/about/' | relative_url }}">About</a>
+</nav>
+</div>
+<div class="willow-credits">
+{% for link in site.footer.links %}<a href="{{ link.url | escape }}" rel="me">{{ link.label }}</a>{% endfor %}
+<a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+<span>Jekyll &amp; Minimal Mistakes</span>
+</div>

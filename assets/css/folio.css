@@ -1,0 +1,79 @@
+:root{--paper:#faf9f6;--pine:#0b4d3c;--muted:#596b60;--rule:#bdc8bb;--type:Lora,Georgia,"Noto Serif SC","Songti SC",serif;--measure:min(1120px,90vw)}
+body,.masthead,.masthead .greedy-nav,.search-content,body .page__footer{background:var(--paper);color:#343a36;font-family:var(--type)}
+body h1,body h2,body h3,body h4,.sidebar .author__name,.sidebar .author__bio,.sidebar .author__urls{font-family:var(--type)}
+body .page__title,.archive .page__title,.sidebar .author__name,.page__content a{color:var(--pine)}
+.masthead{border:0;position:relative;z-index:22}
+.masthead .masthead__inner-wrap,body .page__footer footer,#main.willow-cover{margin:0 auto;width:var(--measure);max-width:none;padding:0;box-sizing:border-box}
+#site-nav .greedy-nav,#site-nav .willow-links,.willow-end,.willow-end nav,.willow-credits{display:flex;align-items:center}
+#site-nav .greedy-nav{padding:15px 0 12px;position:relative}
+#site-nav a,.willow-cover a,.page__footer a{color:var(--pine);text-decoration:none}
+#site-nav .site-title{font:500 clamp(21px,2.3vw,31px)/1.16 "Cormorant Garamond",Georgia,serif;margin:0 auto 0 0;white-space:normal}
+#site-nav .search__toggle,#site-nav summary{display:grid;place-items:center;cursor:pointer;list-style:none;width:42px;height:44px;padding:0;margin:0;flex:none;font-size:16px;color:var(--pine);background:none;border:none}
+#site-nav summary::-webkit-details-marker{display:none}
+#site-nav summary:before{content:"";width:19px;height:1.5px;background:currentColor;box-shadow:0 -6px,0 6px}
+#site-nav details{position:relative}
+#site-nav .willow-popup{position:absolute;right:0;top:100%;z-index:30;width:176px;padding:8px;background:var(--paper);border:1px solid var(--rule)}
+#site-nav .willow-popup a{display:block;padding:10px;margin:0;font-size:15px}
+#site-nav .willow-popup a:hover{background:#e8eee6}
+#site-nav .willow-links{justify-content:space-between;border-block:1px solid var(--rule);font-size:clamp(14px,1.3vw,17px)}
+#site-nav .compact-link{line-height:46px;color:#394e43}
+#site-nav .compact-link:hover,#site-nav [aria-current],.willow-end a:hover,.willow-credits a:hover{color:var(--pine);text-decoration:underline;text-underline-offset:5px}
+.folio{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(36px,5vw,72px) 3%;color:var(--pine);border-bottom:1px solid}
+.plate-label,.folio-note,.number,.willow-credits{font:500 12px/1.5 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin:0}
+#cover-title{font:500 clamp(62px,10.3vw,132px)/.86 "Cormorant Garamond",Georgia,serif;letter-spacing:-.043em;margin:.19em 0 .28em -.032em;color:var(--pine)}
+#cover-title em{font-weight:500}
+.folio-note{letter-spacing:.13em}
+.folio figure{display:block;margin:0;width:100%;position:relative}
+.folio figure img{display:block;width:100%;height:auto;border-radius:0;margin:0;mix-blend-mode:multiply}
+.folio figcaption{position:absolute;bottom:4%;right:5%;margin:0;font:14px/1.4 var(--type);color:var(--muted)}
+.folio figcaption span{padding:0 .35em}
+#volumes{font:500 12px/1.5 Arial,sans-serif;margin:24px 0 36px;color:var(--pine)}
+.catalogue{display:grid;grid-template-columns:1fr 1fr;column-gap:7%}
+.catalogue a{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:baseline;padding:24px 0 30px;border-top:1px solid var(--rule);font:400 clamp(24px,2.6vw,34px)/1.25 var(--type)}
+.catalogue small{display:block;font-size:15px;color:var(--muted);margin-top:6px}
+.folio-arrow{font:20px Arial,sans-serif}
+.catalogue a:hover{border-color:var(--pine)}
+.catalogue a:hover .folio-arrow{transform:translate(2px,-2px)}
+.sidebar .h-card .plate-label{border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:18px}
+.sidebar .h-card .author__avatar{display:block;width:100%;height:auto}
+.sidebar .h-card .author__avatar img{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border:none;border-radius:0;padding:0}
+.sidebar .h-card .author__content{display:block;padding:0;margin-top:14px;text-align:left}
+.sidebar .h-card .author__name{font-size:22px;margin:0 0 10px}
+.sidebar .h-card .author__bio{display:block;font-size:14px;line-height:1.6}
+.sidebar .h-card .author__urls{font-size:14px;background:var(--paper)}
+body .page__footer{margin-top:64px;float:none;clear:both}
+.willow-end,.willow-end nav,.willow-credits{gap:18px;flex-wrap:wrap}
+.willow-end{border-top:1px solid var(--rule);padding:22px 0;justify-content:space-between;font-size:15px}
+.willow-credits{font-size:11px;letter-spacing:.09em;padding-bottom:26px}
+.willow-credits span{margin-left:auto}
+@media(max-width:1023px){
+.sidebar .h-card{display:grid;grid-template-columns:clamp(84px,20vw,152px) 1fr;column-gap:18px;align-items:start}
+.sidebar .h-card .plate-label{grid-column:1/-1;margin-bottom:12px}
+.sidebar .h-card .author__content{margin:0}
+.sidebar .h-card .author__name{font-size:18px;margin-bottom:4px}
+.sidebar .h-card .author__bio{font-size:13px}
+.sidebar .h-card .author__urls-wrapper{grid-column:2;display:block;width:auto;text-align:left}
+.sidebar .h-card .author__urls{left:0;right:auto}
+}
+@media(max-width:700px){
+#site-nav .willow-links{font-size:clamp(11px,3.22vw,15px)}
+#site-nav .greedy-nav{padding:9px 0}
+#site-nav .site-title{font-size:clamp(15px,4.7vw,24px)}
+.folio{padding:46px 0 52px;grid-template-columns:51% 49%}
+#cover-title{font-size:11.3vw;margin:.38em 0 .5em}
+.folio-note,.folio .plate-label{font-size:clamp(9px,2vw,11px);letter-spacing:.08em}
+.folio-note{max-width:16em}
+.folio figcaption{font-size:11px;bottom:-19px;right:0}
+.catalogue{grid-template-columns:1fr}
+.catalogue a{padding:18px 0;gap:15px}
+#volumes{margin:18px 0 24px}
+.willow-credits span{margin:0}
+}
+#main.willow-cover{float:none}
+#main.willow-cover .folio figure{float:none;clear:none}
+#main.willow-cover .folio figcaption{width:auto}
+#site-nav .greedy-nav .site-title{display:block}
+#site-nav .willow-links a{white-space:nowrap}
+#site-nav details{flex:none}
+.folio-arrow{display:inline-block;width:13px;height:13px;border-top:1px solid;border-right:1px solid;position:relative;align-self:center}
+.folio-arrow:before{content:"";position:absolute;top:0;right:0;width:16px;height:1px;background:currentColor;transform-origin:right;transform:rotate(-45deg)}

@@ -1,209 +1,42 @@
 ---
-type: pages
-layout: home
-title: "a willow tree in summer"
-excerpt: "I’m Summer, and this is my leafy corner.<br>I wander through cities and seasons, capturing moments on film,
-<br>collecting curious trinkets that whisper stories of places and dreams. <br>Here, I gather myself in a quiet nook, a place where memories rest,<br>tender and untouched by time."
-author_profile: true
-
-header:
-  overlay_image: /assets/images/header.jpg
-  overlay_filter: 0.3
-  caption: "© Summer Liu"
-
-overlay_text: |
-  Born in the midsummer of the new millennium.  
-  A willow tree takes root on my right arm,  
-  bearing my surname passed down from my father.
+layout: default
+title: a willow tree in summer
+author_profile: false
+search: false
 ---
-
-<style>
-.entries-list {
-  display: none;
-}
-
-.archive__subtitle {
-  display: none;
-}
-
-.pagination {
-  display: none;
-}
-</style>
-
-<style>
-.page__hero--overlay .page__title {
-  font-size: 1.5rem !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-}
-
-.page__hero--overlay .page__lead {
-  font-size: 0.8rem !important;
-  font-weight: 500 !important;
-  line-height: 1.6 !important;
-  font-style: italic !important;
-}
-</style>
-
-<figure style="margin: 1rem 0;">
-  <blockquote style="font-size: 0.8rem; line-height: 1.65; color: #555; font-style: italic; margin: 0;">
-    “夏季曾在它偏爱的岩石上歌唱，当你对我显现，夏季曾在远离我们的地方歌唱，那时我们是沉默，是同情，是悲伤的自由，是比海更广阔的海，它那漫长的蓝色浆叶曾游乐在我们脚边。”
-  </blockquote>
-  <figcaption style="text-align: right; display: block; width: 100%; font-size: 0.75rem; color: #666; margin-top: 0.9rem;">
-    —— 勒内·夏尔 《盛景》
-  </figcaption>
-</figure>
-
-<div style="margin: 0.8rem auto 1rem auto; max-width: 560px; text-align: center;">
-  <p style="font-family: 'Lora', serif; font-weight: 600; font-size: 1.1rem; margin-bottom: 0.2rem; color: #555; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 0.3rem;">
-    🐾 Journey Dots 📍
-  </p>
+<main id="main" class="willow-cover">
+{% if paginator.page > 1 %}
+<h1>All writings</h1>
+{% for post in paginator.posts %}{% include archive-single.html %}{% endfor %}
+{% include paginator.html %}
+{% else %}
+<section class="folio" aria-labelledby="cover-title">
+  <div class="folio-copy">
+    <p class="plate-label">A personal archive</p>
+    <h1 id="cover-title">a willow<br>tree in<br><em>summer.</em></h1>
+    <p class="folio-note">Words, images &amp; memories.</p>
+  </div>
+  <figure>
+    <img src="{{ '/assets/images/salix.webp' | relative_url }}" width="1200" height="1200" fetchpriority="high" alt="Engraving of a trailing willow branch">
+    <figcaption>Fig. 01 <span>—</span> <i>Salix babylonica</i></figcaption>
+  </figure>
+</section>
+<section aria-labelledby="volumes">
+<h2 class="plate-label" id="volumes">Index of collections</h2>
+<div class="catalogue">
+{% assign notes = "Essays & personal notes|Places & journeys|The photographic archive|On moving images|A private library" | split: "|" %}
+{% assign n = 0 %}
+{% for item in site.data.navigation.main %}
+{% unless item.url == '/' or item.url == '/about/' %}
+<a href="{{ item.url | relative_url }}">
+<span class="number">0{{ n | plus: 1 }}</span>
+<span>{{ item.title | escape }}<small>{{ notes[n] }}</small></span>
+<span class="folio-arrow" aria-hidden="true"></span>
+</a>
+{% assign n = n | plus: 1 %}
+{% endunless %}
+{% endfor %}
 </div>
-
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <title>Interactive Map</title>
-  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <!-- 引入 Mapbox GL JS 的 CSS -->
-  <link href="https://api.mapbox.com/mapbox-gl-js/v3.11.1/mapbox-gl.css" rel="stylesheet" />
-  <style>
-    body { margin: 0; padding: 0; }
-    #map { width: 100%; height: 500px; }
-  </style>
-</head>
-<body>
-
-<div id="map" style="width: 100%; height: 480px; border-radius: 12px; margin: 2rem auto;"></div>
-
-<!-- Mapbox 引入 -->
-<script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
-<link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
-
-<script>
-  mapboxgl.accessToken = 'pk.eyJ1Ijoic3VtbWVybGl1MDcwMiIsImEiOiJjbWFlM2ZsZWIwM2RvMm1vZjh6MmlxZWVpIn0.FhKkdV0ct8uq8vH7Os094g';
-  const map = new mapboxgl.Map({
-    container: 'map',
-    style: 'mapbox://styles/summerliu0702/cmaea315x004y01s840p7d5wz', // 💙 your sky style
-    center: [139.6917, 35.6895], // Tokyo
-    zoom: 1.43
-  });
-
-  map.addControl(new mapboxgl.NavigationControl());
-
-  new mapboxgl.Marker()
-    .setLngLat([139.6917, 35.6895]) 
-    .setPopup(new mapboxgl.Popup().setHTML("<h3>Tokyo</h3><p>cinematic city & cinematic dreams。</p>")) // 弹出框
-    .addTo(map);
-
-  new mapboxgl.Marker()
-    .setLngLat([-73.5673, 45.5017]) 
-    .setPopup(new mapboxgl.Popup().setHTML("<h3>Montreal</h3><p>Little Berlin :-D。</p>"))
-    .addTo(map);
-
-  new mapboxgl.Marker()
-    .setLngLat([113.5439, 22.1987]) 
-    .setPopup(new mapboxgl.Popup().setHTML("<h3>Macau</h3><p>I left a part of myself here forever.</p>"))
-    .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([114.1694, 22.3193])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Hong Kong</h3><p>The city has my respect.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([117.2906, 34.2127])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Xuzhou</h3><p>home forever</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([121.4737, 31.2304])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Shanghai</h3><p>Exquisite yet selfish. I love you, partly.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([116.4074, 39.9042])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Beijing</h3><p>It's weird to say I love you, but I find that I do.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([-75.6972, 45.4215])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Ottawa</h3><p>The tulips by the Rideau River are still waiting for me.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([-79.3832, 43.6532])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Toronto</h3><p>More awaits, still undiscovered.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([-79.24, 43.1594])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>St. Catharines</h3><p>The first place I called home in Canada.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([-71.2082, 46.8139])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Quebec City</h3><p>Even beyond the world’s end, nothing compares.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([-74.0060, 40.7128])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>New York</h3><p>I love this city the way it loves me.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([-118.2437, 34.0522])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Los Angeles</h3><p>Thank you for making me feel alive.。</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([-81.5158, 27.6648])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Florida</h3><p>Sunlight in February, a spring hard to come by.</p>"))
-  .addTo(map);
-
-new mapboxgl.Marker()
-  .setLngLat([100.5018, 13.7563])
-  .setPopup(new mapboxgl.Popup().setHTML("<h3>Bangkok</h3><p>My loved one and I made memories here.</p>"))
-  .addTo(map);
-</script>
-
-</body>
-</html>
-
-<div style="margin: 0.6rem auto; max-width: 560px; text-align: center;">
-  <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 1.8rem; font-family: 'Lora', serif; color: #555; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 0.3rem;">
-    🎧 Me-time Playlist 🎶
-  </p>
-  <iframe style="border-radius:12px"
-    src="https://open.spotify.com/embed/playlist/72DPjueHU5QqbE9ynWdbjk?utm_source=generator"
-    width="100%" height="152" frameBorder="0" allowfullscreen=""
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
-  </iframe>
-</div>
-
-<div style="margin: 0.9rem auto; max-width: 560px; text-align: center;">
-  <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 0.9rem; font-family: 'Lora', serif; color: #555; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 0.3rem;">
-    📚 Handpicked Reads 💫
-</p>
-</div> 
-
-{% include feature_row id="photography" %}
-
-<style>
-.feature__wrapper {
-  margin-top: 0.9rem; /* 调整间距大小，可改为 2rem 或其他数值 */
-}
-</style>
-
-
-<style>
-  .page__footer {
-    margin-top: 0.1rem !important; /* 可改成 0.8em 或 0.5em 根据喜好微调 */
-  }
-</style>
-
-<link rel="stylesheet" href="/assets/css/custom.css">
-  
+</section>
+{% endif %}
+</main>

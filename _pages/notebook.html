@@ -1,0 +1,67 @@
+---
+layout: single
+title: Notebook
+permalink: /notebook/
+author_profile: true
+---
+<p>I’m Summer, and this is my leafy corner.<br>I wander through cities and seasons, capturing moments on film, <br>collecting curious trinkets that whisper stories of places and dreams. <br>Here, I gather myself in a quiet nook, a place where memories rest,<br>tender and untouched by time.</p>
+<figure style="margin: 1rem 0;">
+  <blockquote style="font-size: 0.8rem; line-height: 1.65; color: #555; font-style: italic; margin: 0;">
+    “夏季曾在它偏爱的岩石上歌唱，当你对我显现，夏季曾在远离我们的地方歌唱，那时我们是沉默，是同情，是悲伤的自由，是比海更广阔的海，它那漫长的蓝色浆叶曾游乐在我们脚边。”
+  </blockquote>
+  <figcaption style="text-align: right; display: block; width: 100%; font-size: 0.75rem; color: #666; margin-top: 0.9rem;">
+    —— 勒内·夏尔 《盛景》
+  </figcaption>
+</figure>
+
+<div style="margin: 0.8rem auto 1rem auto; max-width: 560px; text-align: center;">
+  <p style="font-family: 'Lora', serif; font-weight: 600; font-size: 1.1rem; margin-bottom: 0.2rem; color: #555; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 0.3rem;">
+    🐾 Journey Dots 📍
+  </p>
+</div>
+
+<div id="map" style="width: 100%; height: 480px; border-radius: 12px; margin: 2rem auto;"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+ const places = [[35.6895, 139.6917, "<h3>Tokyo</h3><p>cinematic city & cinematic dreams。</p>"], [45.5017, -73.5673, "<h3>Montreal</h3><p>Little Berlin :-D。</p>"], [22.1987, 113.5439, "<h3>Macau</h3><p>I left a part of myself here forever.</p>"], [22.3193, 114.1694, "<h3>Hong Kong</h3><p>The city has my respect.</p>"], [34.2127, 117.2906, "<h3>Xuzhou</h3><p>home forever</p>"], [31.2304, 121.4737, "<h3>Shanghai</h3><p>Exquisite yet selfish. I love you, partly.</p>"], [39.9042, 116.4074, "<h3>Beijing</h3><p>It's weird to say I love you, but I find that I do.</p>"], [45.4215, -75.6972, "<h3>Ottawa</h3><p>The tulips by the Rideau River are still waiting for me.</p>"], [43.6532, -79.3832, "<h3>Toronto</h3><p>More awaits, still undiscovered.</p>"], [43.1594, -79.24, "<h3>St. Catharines</h3><p>The first place I called home in Canada.</p>"], [46.8139, -71.2082, "<h3>Quebec City</h3><p>Even beyond the world’s end, nothing compares.</p>"], [40.7128, -74.006, "<h3>New York</h3><p>I love this city the way it loves me.</p>"], [34.0522, -118.2437, "<h3>Los Angeles</h3><p>Thank you for making me feel alive.。</p>"], [27.6648, -81.5158, "<h3>Florida</h3><p>Sunlight in February, a spring hard to come by.</p>"], [13.7563, 100.5018, "<h3>Bangkok</h3><p>My loved one and I made memories here.</p>"]];
+ if (!window.L) {
+   document.getElementById('map').innerHTML = places.map(p => p[2]).join('');
+   document.getElementById('map').style.overflow = 'auto';
+   return;
+ }
+ const map = L.map('map',{scrollWheelZoom:false});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+ }).addTo(map);
+ const pins = places.map(([lat,lon,html]) => L.circleMarker([lat,lon<0?lon+360:lon],{radius:6,color:'#0b4d3c',fillOpacity:.7}).bindPopup(html).addTo(map));
+ map.fitBounds(L.featureGroup(pins).getBounds(),{padding:[20,20]});
+})();
+</script>
+<div style="margin: 0.6rem auto; max-width: 560px; text-align: center;">
+  <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 1.8rem; font-family: 'Lora', serif; color: #555; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 0.3rem;">
+    🎧 Me-time Playlist 🎶
+  </p>
+  <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/playlist/72DPjueHU5QqbE9ynWdbjk?utm_source=generator"
+    width="100%" height="152" frameBorder="0" allowfullscreen=""
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
+</div>
+
+<div style="margin: 0.9rem auto; max-width: 560px; text-align: center;">
+  <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 0.9rem; font-family: 'Lora', serif; color: #555; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 0.3rem;">
+    📚 Handpicked Reads 💫
+</p>
+</div> 
+
+{% include feature_row id="photography" %}
+
+<style>
+.feature__wrapper {
+  margin-top: 0.9rem; /* 调整间距大小，可改为 2rem 或其他数值 */
+}
+</style>
